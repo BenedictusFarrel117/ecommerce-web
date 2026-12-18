@@ -21,7 +21,7 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->with('error', 'Keranjang masih kosong.');
         }
 
-        $total = $carts->sum(fn (Cart $c) => $c->subtotal);
+        $total = $carts->sum(fn(Cart $c) => $c->subtotal);
 
         return view('checkout.index', compact('carts', 'total'));
     }
@@ -30,20 +30,21 @@ class CheckoutController extends Controller
     {
         $data = $request->validate([
             'nama_penerima' => ['required', 'string', 'max:255'],
-            'no_telepon'    => ['required', 'string', 'max:20'],
-            'alamat'        => ['required', 'string'],
-            'catatan'       => ['nullable', 'string'],
+            'no_telepon' => ['required', 'string', 'max:20'],
+            'alamat' => ['required', 'string'],
+            'catatan' => ['nullable', 'string'],
         ]);
 
         $user = $request->user();
-        $carts = $user->carts()->get();
-
-        if ($carts->isEmpty()) {
-            return redirect()->route('cart.index')->with('error', 'Keranjang masih kosong.');
-        }
 
         try {
-            $order = DB::transaction(function () use ($carts, $data, $user) {
+            $order = DB::transaction(function () use ($data, $user) {
+                $carts = $user->carts()->lockForUpdate()->get();
+
+                if ($carts->isEmpty()) {
+                    throw new \RuntimeException('Keranjang masih kosong.');
+                }
+
                 $total = 0;
                 $items = [];
 
@@ -58,11 +59,11 @@ class CheckoutController extends Controller
                     $total += $subtotal;
 
                     $items[] = [
-                        'product_id'  => $product->id,
+                        'product_id' => $product->id,
                         'nama_produk' => $product->nama_produk,
-                        'harga'       => (int) $product->price,
-                        'quantity'    => $cart->quantity,
-                        'subtotal'    => $subtotal,
+                        'harga' => (int) $product->price,
+                        'quantity' => $cart->quantity,
+                        'subtotal' => $subtotal,
                     ];
 
                     $product->decrement('stock', $cart->quantity);
@@ -70,9 +71,9 @@ class CheckoutController extends Controller
 
                 $order = Order::create($data + [
                     'user_id' => $user->id,
-                    'kode'    => 'ORD-' . now()->format('Ymd') . '-' . Str::upper(Str::random(5)),
-                    'total'   => $total,
-                    'status'  => 'pending',
+                    'kode' => 'ORD-' . now()->format('Ymd') . '-' . Str::upper(Str::random(5)),
+                    'total' => $total,
+                    'status' => 'pending',
                 ]);
 
                 $order->items()->createMany($items);

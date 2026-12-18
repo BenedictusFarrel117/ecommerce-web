@@ -2,13 +2,14 @@
     <div class="px-7 py-8 bg-white text-gray-900 shadow-2xl rounded-2xl">
         <x-auth-session-status class="mb-4" :status="session('status')" />
 
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST" action="{{ route('login') }}" autocomplete="off">
             @csrf
 
             <!-- Username -->
             <div>
                 <label for="username" class="block text-sm font-semibold text-gray-800 mb-1">Username</label>
-                <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus autocomplete="username"
+                <input id="username" type="text" name="username" value="{{ old('username') }}" required autofocus
+                    autocomplete="off"
                     class="block w-full rounded-lg border border-gray-300 px-3.5 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4d0400] focus:border-[#4d0400]" />
                 <x-input-error :messages="$errors->get('username')" class="mt-1.5" />
             </div>
@@ -16,7 +17,7 @@
             <!-- Password -->
             <div class="mt-4">
                 <label for="password" class="block text-sm font-semibold text-gray-800 mb-1">Password</label>
-                <input id="password" type="password" name="password" required autocomplete="current-password"
+                <input id="password" type="password" name="password" required autocomplete="new-password"
                     class="block w-full rounded-lg border border-gray-300 px-3.5 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#4d0400] focus:border-[#4d0400]" />
                 <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
             </div>
