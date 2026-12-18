@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog - Warner &amp; Spencer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             background-color: #4d0400;
@@ -19,10 +19,8 @@
 </head>
 <body class="min-h-screen antialiased">
 
-    <!-- HEADER FIXED (Tidak ikut scroll) -->
     <header class="fixed top-0 left-0 right-0 z-40 rounded-b-[2.5rem] shadow-2xl px-12 py-5 flex items-center justify-between"
             style="background-color: #f5ebd6; color: #4d0400;">
-        <!-- Kiri: Nama Brand -->
         <div>
             <h1 class="font-serif-brand text-3xl font-bold tracking-widest uppercase leading-tight">
                 Warner &amp; Spencer
@@ -31,8 +29,6 @@
                 Tempat Pencarian Parfum Terbaik
             </p>
         </div>
-
-        <!-- Kanan: Hello + tombol Logout di bawahnya -->
         <div class="flex flex-col items-end">
             <span class="text-sm font-semibold">
                 Hello, {{ Auth::user()->username ?? Auth::user()->name }}
@@ -47,8 +43,6 @@
             </form>
         </div>
     </header>
-
-    <!-- KONTEN KATALOG (Scrollable, 5 kolom di PC 1920px) -->
     <main class="max-w-[1800px] mx-auto px-10 xl:px-12 pt-36 pb-20">
         @if($products->isEmpty())
             <div class="text-center py-24 opacity-80">
@@ -60,41 +54,48 @@
                     @php
                         $imageUrl = \Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://'])
                             ? $product->image
-                            : asset('images/' . $product->image);
+                            : asset('img/' . $product->image);
                         $formattedPrice = 'Rp ' . number_format($product->price, 0, ',', '.');
-                    @endphp
 
-                    <!-- Kartu Produk: hanya Foto & Harga -->
+                        // Pisahkan Nama Produk dan Deskripsi dari tanda titik dua (:) pertama
+                        $parts = explode(':', $product->description, 2);
+                        $productName = trim($parts[0]);
+                        $productDescription = isset($parts[1]) ? trim($parts[1]) : $product->description;
+                    @endphp
                     <button type="button"
+                        data-name="{{ $productName }}"
                         data-image="{{ $imageUrl }}"
-                        data-description="{{ $product->description }}"
+                        data-description="{{ $productDescription }}"
                         data-price="{{ $formattedPrice }}"
                         data-payment-url="{{ route('payment', $product->id) }}"
                         onclick="openProductModal(this)"
-                        class="group w-full text-left bg-[#f5ebd6] rounded-[2rem] p-5 shadow-xl transition duration-200 hover:-translate-y-1 hover:shadow-2xl focus:outline-none">
+                        class="group w-full h-full flex flex-col justify-between text-center bg-[#f5ebd6] rounded-[2rem] p-5 shadow-xl transition duration-200 hover:-translate-y-1 hover:shadow-2xl focus:outline-none">
+                        
                         <div class="w-full aspect-[4/5] bg-white rounded-[1.5rem] overflow-hidden shadow-inner">
                             <img src="{{ $imageUrl }}"
-                                 alt="Foto Produk"
+                                 alt="{{ $productName }}"
                                  class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
                         </div>
-                        <p class="mt-4 text-center text-lg font-bold tracking-wide" style="color: #4d0400;">
-                            {{ $formattedPrice }}
-                        </p>
+
+                        <div class="mt-4 flex flex-col items-center justify-center flex-1">
+                            <p class="text-xs font-bold leading-snug line-clamp-2 opacity-90" style="color: #4d0400;">
+                                {{ $productName }}
+                            </p>
+                            <p class="mt-1 text-xl font-extrabold tracking-wide" style="color: #4d0400;">
+                                {{ $formattedPrice }}
+                            </p>
+                        </div>
                     </button>
                 @endforeach
             </div>
         @endif
     </main>
-
-    <!-- POP-UP MODAL DETAIL PRODUK -->
     <div id="productModal"
          class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-6"
          onclick="if(event.target === this) closeProductModal()">
 
         <div class="relative w-full max-w-4xl rounded-[2rem] p-10 shadow-2xl border border-[#f5ebd6]/30"
              style="background-color: #6b0f0a; color: #f5ebd6;">
-
-            <!-- Tombol Close (X) -->
             <button type="button"
                 onclick="closeProductModal()"
                 aria-label="Tutup"
@@ -102,21 +103,19 @@
                 style="color: #4d0400;">
                 &times;
             </button>
-
-            <!-- Atas: Kiri Foto, Kanan Deskripsi -->
             <div class="flex flex-col md:flex-row gap-8 items-stretch">
                 <div class="w-full md:w-[42%] aspect-[4/5] bg-white rounded-[1.75rem] overflow-hidden shadow-lg flex-shrink-0">
                     <img id="modalImage" src="" alt="Foto Produk" class="w-full h-full object-cover">
                 </div>
 
-                <div class="w-full md:w-[58%] flex flex-col justify-center py-2 pr-2">
-                    <div class="max-h-80 overflow-y-auto pr-2 text-base leading-relaxed opacity-95">
+                <div class="w-full md:w-[58%] flex flex-col justify-center py-2 pr-6">
+                    <h2 id="modalName" class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-4"></h2>
+                    
+                    <div class="max-h-72 overflow-y-auto pr-2 text-base leading-relaxed opacity-95">
                         <p id="modalDescription" class="whitespace-pre-line"></p>
                     </div>
                 </div>
             </div>
-
-            <!-- Bawah Tengah: Harga & Tombol Beli Sekarang -->
             <div class="mt-8 text-center">
                 <p id="modalPrice" class="text-2xl font-bold tracking-wide mb-4"></p>
                 <a id="modalBuyBtn"
@@ -131,6 +130,7 @@
 
     <script>
         function openProductModal(el) {
+            document.getElementById('modalName').textContent = el.dataset.name;
             document.getElementById('modalImage').src = el.dataset.image;
             document.getElementById('modalDescription').textContent = el.dataset.description;
             document.getElementById('modalPrice').textContent = el.dataset.price;
