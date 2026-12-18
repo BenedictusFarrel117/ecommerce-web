@@ -17,6 +17,8 @@
             <a href="{{ route('login') }}">Login</a>
             <a href="{{ route('register') }}">Register</a>
           @else
+            <a href="{{ route('cart.index') }}">Keranjang</a>
+            <a href="{{ route('orders.index') }}">Pesanan</a>
             <span>Halo, {{ Auth::user()->name }}</span>
             @if(Auth::user()->role === 'admin')
               <a href="{{ url('/admin/products') }}">Kelola Produk</a>
