@@ -19,17 +19,26 @@
 </head>
 <body class="min-h-screen antialiased">
 
-    <header class="fixed top-0 left-0 right-0 z-40 rounded-b-[2.5rem] shadow-2xl px-12 py-5 flex items-center justify-between"
+    <!-- HEADER FIXED -->
+    <header class="fixed top-0 left-0 right-0 z-40 rounded-b-[2.5rem] shadow-2xl px-6 md:px-12 py-5 flex items-center justify-between"
             style="background-color: #f5ebd6; color: #4d0400;">
         <div>
-            <h1 class="font-serif-brand text-3xl font-bold tracking-widest uppercase leading-tight">
-                Warner &amp; Spencer
-            </h1>
+            <a href="{{ url('/') }}">
+                <h1 class="font-serif-brand text-2xl md:text-3xl font-bold tracking-widest uppercase leading-tight">
+                    Warner &amp; Spencer
+                </h1>
+            </a>
             <p class="text-xs font-semibold tracking-[0.2em] uppercase opacity-75 mt-0.5">
                 Tempat Pencarian Parfum Terbaik
             </p>
         </div>
+
         <div class="flex flex-col items-end">
+            <div class="flex gap-4 text-xs font-bold tracking-wider uppercase mb-1">
+                <a href="{{ url('/') }}" class="hover:opacity-70">Beranda</a>
+                <a href="{{ route('cart.index') }}" class="hover:opacity-70">Keranjang</a>
+                <a href="{{ route('orders.index') }}" class="hover:opacity-70">Pesanan</a>
+            </div>
             <span class="text-sm font-semibold">
                 Hello, {{ Auth::user()->username ?? Auth::user()->name }}
             </span>
@@ -43,34 +52,38 @@
             </form>
         </div>
     </header>
-    <main class="max-w-[1800px] mx-auto px-10 xl:px-12 pt-36 pb-20">
+
+    <!-- KONTEN KATALOG -->
+    <main class="max-w-[1800px] mx-auto px-6 md:px-10 xl:px-12 pt-36 pb-20">
+        @if(session('error'))
+            <div class="mb-6 rounded-2xl px-5 py-3 font-semibold bg-black/60">{{ session('error') }}</div>
+        @endif
+
         @if($products->isEmpty())
             <div class="text-center py-24 opacity-80">
                 <p class="text-lg font-semibold">Belum ada produk di katalog.</p>
             </div>
         @else
-            <div class="grid grid-cols-5 gap-6 2xl:gap-8">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 2xl:gap-8">
                 @foreach($products as $product)
                     @php
-                        $imageUrl = \Illuminate\Support\Str::startsWith($product->image, ['http://', 'https://'])
-                            ? $product->image
-                            : asset('img/' . $product->image);
+                        $imageUrl = $product->gambar_url;
                         $formattedPrice = 'Rp ' . number_format($product->price, 0, ',', '.');
-
-                        // Pisahkan Nama Produk dan Deskripsi dari tanda titik dua (:) pertama
-                        $parts = explode(':', $product->description, 2);
-                        $productName = trim($parts[0]);
-                        $productDescription = isset($parts[1]) ? trim($parts[1]) : $product->description;
+                        $productName = $product->nama_produk;
+                        $productDescription = $product->deskripsi_singkat;
                     @endphp
+
                     <button type="button"
+                        data-product-id="{{ $product->id }}"
                         data-name="{{ $productName }}"
                         data-image="{{ $imageUrl }}"
                         data-description="{{ $productDescription }}"
                         data-price="{{ $formattedPrice }}"
+                        data-stock="{{ $product->stock }}"
                         data-payment-url="{{ route('payment', $product->id) }}"
                         onclick="openProductModal(this)"
                         class="group w-full h-full flex flex-col justify-between text-center bg-[#f5ebd6] rounded-[2rem] p-5 shadow-xl transition duration-200 hover:-translate-y-1 hover:shadow-2xl focus:outline-none">
-                        
+
                         <div class="w-full aspect-[4/5] bg-white rounded-[1.5rem] overflow-hidden shadow-inner">
                             <img src="{{ $imageUrl }}"
                                  alt="{{ $productName }}"
@@ -90,12 +103,15 @@
             </div>
         @endif
     </main>
+
+    <!-- POP-UP MODAL DETAIL PRODUK -->
     <div id="productModal"
          class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-6"
          onclick="if(event.target === this) closeProductModal()">
 
-        <div class="relative w-full max-w-4xl rounded-[2rem] p-10 shadow-2xl border border-[#f5ebd6]/30"
+        <div class="relative w-full max-w-4xl rounded-[2rem] p-8 md:p-10 shadow-2xl border border-[#f5ebd6]/30"
              style="background-color: #6b0f0a; color: #f5ebd6;">
+
             <button type="button"
                 onclick="closeProductModal()"
                 aria-label="Tutup"
@@ -103,38 +119,77 @@
                 style="color: #4d0400;">
                 &times;
             </button>
+
             <div class="flex flex-col md:flex-row gap-8 items-stretch">
                 <div class="w-full md:w-[42%] aspect-[4/5] bg-white rounded-[1.75rem] overflow-hidden shadow-lg flex-shrink-0">
                     <img id="modalImage" src="" alt="Foto Produk" class="w-full h-full object-cover">
                 </div>
 
-                <div class="w-full md:w-[58%] flex flex-col justify-center py-2 pr-6">
-                    <h2 id="modalName" class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-4"></h2>
-                    
+                <div class="w-full md:w-[58%] flex flex-col justify-center py-2 pr-2 md:pr-6">
+                    <h2 id="modalName" class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight mb-4"></h2>
+
                     <div class="max-h-72 overflow-y-auto pr-2 text-base leading-relaxed opacity-95">
                         <p id="modalDescription" class="whitespace-pre-line"></p>
                     </div>
                 </div>
             </div>
+
             <div class="mt-8 text-center">
-                <p id="modalPrice" class="text-2xl font-bold tracking-wide mb-4"></p>
+                <p id="modalPrice" class="text-2xl font-bold tracking-wide mb-3"></p>
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <label for="modalQty" class="text-sm font-semibold">Jumlah:</label>
+                    <input type="number" id="modalQty" value="1" min="1" max="1"
+                           oninput="syncModalQuantity()"
+                           class="w-20 text-center rounded-lg px-2 py-1.5 font-bold bg-[#f5ebd6]"
+                           style="color: #4d0400;">
+                    <span id="modalStockText" class="text-xs opacity-75"></span>
+                </div>
                 <a id="modalBuyBtn"
                    href="#"
                    class="inline-block w-full max-w-xs py-3.5 rounded-full font-bold tracking-wider uppercase text-sm transition hover:opacity-90 shadow-lg"
                    style="background-color: #f5ebd6; color: #4d0400;">
                     Beli Sekarang
                 </a>
+                <form method="POST" action="{{ route('cart.store') }}" class="mt-3">
+                    @csrf
+                    <input type="hidden" name="product_id" id="modalProductId">
+                    <input type="hidden" name="quantity" id="modalCartQty" value="1">
+                    <button type="submit"
+                        class="inline-block w-full max-w-xs py-3 rounded-full font-bold tracking-wider uppercase text-sm transition hover:opacity-90 border border-[#f5ebd6]">
+                        + Tambah ke Keranjang
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 
     <script>
+        let currentPaymentBaseUrl = '#';
+
+        function syncModalQuantity() {
+            const qtyInput = document.getElementById('modalQty');
+            const max = parseInt(qtyInput.max || '1', 10);
+            let qty = parseInt(qtyInput.value || '1', 10);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            if (max > 0 && qty > max) qty = max;
+            document.getElementById('modalCartQty').value = qty;
+            document.getElementById('modalBuyBtn').href = currentPaymentBaseUrl + '?quantity=' + qty;
+        }
+
         function openProductModal(el) {
+            currentPaymentBaseUrl = el.dataset.paymentUrl;
+            document.getElementById('modalProductId').value = el.dataset.productId;
             document.getElementById('modalName').textContent = el.dataset.name;
             document.getElementById('modalImage').src = el.dataset.image;
             document.getElementById('modalDescription').textContent = el.dataset.description;
             document.getElementById('modalPrice').textContent = el.dataset.price;
-            document.getElementById('modalBuyBtn').href = el.dataset.paymentUrl;
+
+            const stock = parseInt(el.dataset.stock || '1', 10);
+            const qtyInput = document.getElementById('modalQty');
+            qtyInput.max = stock;
+            qtyInput.value = '1';
+            document.getElementById('modalStockText').textContent = '(Stok: ' + stock + ')';
+            syncModalQuantity();
 
             const modal = document.getElementById('productModal');
             modal.classList.remove('hidden');
