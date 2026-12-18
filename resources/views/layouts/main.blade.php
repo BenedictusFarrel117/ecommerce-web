@@ -13,18 +13,14 @@
         <header class="home-header" style="display: flex; justify-content: space-between; align-items: center;">
             <p>&copy; 2026 Warner &amp; Spencer</p>
             <nav style="display: flex; gap: 18px; align-items: center;">
-                <a href="{{ url('/') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Beranda</a>
-                <a href="{{ url('/katalog') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Katalog</a>
                 @guest
-                    <a href="{{ route('login') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Login</a>
-                    <a href="{{ route('register') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Register</a>
+                    <a href="{{ route('login') }}"
+                        style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Login</a>
+                    <a href="{{ route('register') }}"
+                        style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Register</a>
                 @else
-                    <a href="{{ route('cart.index') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Keranjang</a>
-                    <a href="{{ route('orders.index') }}" style="color: #f5ebd6; text-decoration: none; font-weight: 600;">Pesanan</a>
-                    <span style="color: #f5ebd6; opacity: 0.85;">Halo, {{ Auth::user()->username ?? Auth::user()->name }}</span>
-                    @if(Auth::user()->role === 'admin')
-                        <a href="{{ url('/admin/products') }}" style="color: #fbbf24; text-decoration: none; font-weight: 600;">Kelola Produk</a>
-                    @endif
+                    <span style="color: #f5ebd6; opacity: 0.85;">Halo,
+                        {{ Auth::user()->username ?? Auth::user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
                         @csrf
                         <button type="submit"
