@@ -6,11 +6,11 @@ pembayaran.
 
 ## Anggota Kelompok
 
-  NIM         Nama
-  ----------- --------------------------------
-  255314113   Mikael Deandra Adinata
-  255314117   Benedictus Farrel Ehud Santoso
-  255314119   Bintang Taruna Putra Syahel
+| NIM         | Nama Anggota                       |
+|-------------|------------------------------------|
+| 255314113   | Mikael Deandra Adinata             |
+| 255314117   | Benedictus Farrel Ehud Santoso     |
+| 255314119   | Bintang Taruna Putra Syahel        |
 
 ## Fitur
 
