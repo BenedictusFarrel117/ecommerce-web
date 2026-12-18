@@ -2,14 +2,19 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KatalogController;
 
 Route::get('/', function () {
     return view('welcome');
 })->middleware('auth');
 
-Route::get('/katalog', function () {
-    return view('katalog');
-})->middleware('auth')->name('katalog');
+Route::get('/katalog', [KatalogController::class, 'index'])
+    ->middleware('auth')
+    ->name('katalog');
+
+Route::get('/payment/{product}', [KatalogController::class, 'payment'])
+    ->middleware('auth')
+    ->name('payment');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
