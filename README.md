@@ -1,59 +1,201 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Warner & Spencer -- Aplikasi Toko Parfum
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web toko parfum berbasis Laravel. Aplikasi menyediakan katalog
+produk, keranjang belanja, checkout, riwayat pesanan, dan simulasi
+pembayaran.
 
-## About Laravel
+## Anggota Kelompok
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+  NIM         Nama
+  ----------- --------------------------------
+  255314113   Mikael Deandra Adinata
+  255314117   Benedictus Farrel Ehud Santoso
+  255314119   Bintang Taruna Putra Syahel
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+-   Registrasi, login, logout, dan pengelolaan profil pengguna.
+-   Katalog parfum dengan gambar, deskripsi, harga, dan stok.
+-   Penambahan produk ke keranjang, perubahan jumlah, dan penghapusan
+    produk.
+-   Validasi jumlah barang berdasarkan stok.
+-   Checkout dengan data penerima, nomor telepon, alamat, dan catatan.
+-   Pembuatan kode pesanan serta penyimpanan rincian barang saat
+    transaksi.
+-   Pengurangan stok ketika pesanan berhasil dibuat.
+-   Riwayat dan detail pesanan milik pengguna.
+-   Simulasi pembayaran dengan metode Transfer Bank, QRIS, E-Wallet,
+    atau COD.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+-   PHP dan Laravel
+-   Blade untuk tampilan
+-   Laravel Eloquent untuk akses basis data
+-   Tailwind CSS melalui CDN pada halaman katalog
+-   SQLite dapat digunakan sebagai basis data lokal (sesuaikan
+    konfigurasi `.env`)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Versi Laravel dan PHP minimum harus mengikuti `composer.json` dan
+dokumentasi versi dependency pada proyek.
 
-## Laravel Sponsors
+## Persyaratan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+-   PHP sesuai versi yang diminta `composer.json`
+-   Composer
+-   Node.js dan npm (untuk proses asset frontend bila diperlukan)
+-   Ekstensi PHP yang dibutuhkan Laravel dan driver basis data yang
+    dipilih
 
-### Premium Partners
+## Instalasi dan Menjalankan Aplikasi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1.  Clone atau salin folder proyek, kemudian masuk ke direktori proyek:
 
-## Contributing
+    ``` bash
+    cd uas-project
+    ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2.  Pasang dependency PHP:
 
-## Code of Conduct
+    ``` bash
+    composer install
+    ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3.  Buat file konfigurasi lingkungan:
 
-## Security Vulnerabilities
+    ``` bash
+    cp .env.example .env
+    ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+    Pada Windows Command Prompt, file dapat disalin dengan:
 
-## License
+    ``` bat
+    copy .env.example .env
+    ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+4.  Buat application key:
+
+    ``` bash
+    php artisan key:generate
+    ```
+
+5.  Atur koneksi basis data pada `.env`. Contoh menggunakan SQLite:
+
+    ``` env
+    DB_CONNECTION=sqlite
+    ```
+
+    Pastikan file `database/database.sqlite` tersedia. Jika belum ada,
+    buat file kosong pada lokasi tersebut. Sesuaikan pengaturan lain
+    apabila menggunakan MySQL atau database lain.
+
+6.  Jalankan migrasi dan data awal:
+
+    ``` bash
+    php artisan migrate
+    php artisan db:seed
+    ```
+
+    Seeder proyek menambahkan data produk awal ketika tabel produk masih
+    kosong dan membuat satu akun pengguna contoh melalui factory.
+
+7.  Pasang dan bangun asset frontend jika proyek menggunakan konfigurasi
+    Vite:
+
+    ``` bash
+    npm install
+    npm run build
+    ```
+
+8.  Jalankan server pengembangan:
+
+    ``` bash
+    php artisan serve
+    ```
+
+9.  Buka alamat lokal yang ditampilkan oleh Laravel, umumnya
+    `http://127.0.0.1:8000`.
+
+> Catatan: Perintah `migrate:fresh --seed` akan menghapus seluruh tabel
+> dan data yang sudah ada, jadi gunakan hanya pada database pengembangan
+> yang boleh di-reset.
+
+## Alur Penggunaan
+
+1.  Pengguna membuat akun atau masuk menggunakan username dan password.
+2.  Pengguna membuka halaman katalog dan memilih parfum.
+3.  Produk dapat dimasukkan ke keranjang. Jumlah yang diminta tidak
+    boleh melebihi stok.
+4.  Pengguna memeriksa keranjang, mengubah jumlah, atau menghapus
+    barang.
+5.  Pengguna melanjutkan ke checkout dan mengisi informasi penerima.
+6.  Sistem memeriksa kembali stok dalam transaksi database, menghitung
+    total, membuat pesanan dan detail pesanan, mengurangi stok, lalu
+    mengosongkan keranjang.
+7.  Pengguna membuka detail pesanan dan menjalankan simulasi pembayaran.
+8.  Sistem menyimpan metode pembayaran, waktu pembayaran, dan status
+    pembayaran.
+
+## Struktur Kode Utama
+
+``` text
+app/
+  Http/Controllers/       # Logika katalog, keranjang, checkout, pesanan, profil, autentikasi
+  Http/Middleware/        # Middleware pemeriksaan role admin
+  Http/Requests/          # Validasi request
+  Models/                 # User, Product, Cart, Order, OrderItem
+  View/Components/        # Komponen layout Blade
+database/
+  migrations/             # Struktur tabel dan perubahan skema
+  seeders/                 # Data awal produk dan pengguna contoh
+resources/views/           # Halaman Blade
+routes/
+  web.php                  # Rute utama aplikasi
+  auth.php                 # Rute autentikasi
+```
+
+## Basis Data
+
+Tabel inti aplikasi:
+
+-   `users`: akun pengguna, username, email, password, dan role.
+-   `products`: gambar, deskripsi, harga, dan stok produk.
+-   `carts`: daftar produk yang disimpan pengguna beserta jumlahnya.
+-   `orders`: data transaksi, kode pesanan, total, penerima, alamat,
+    status, dan informasi pembayaran.
+-   `order_items`: rincian produk pada setiap pesanan, termasuk nama dan
+    harga saat transaksi.
+
+Relasi utama: satu pengguna memiliki banyak keranjang dan pesanan; satu
+produk dapat muncul pada banyak item keranjang dan detail pesanan; satu
+pesanan memiliki banyak detail pesanan.
+
+## Catatan Implementasi
+
+-   Pembayaran pada kode saat ini merupakan simulasi perubahan status,
+    bukan integrasi payment gateway atau transaksi uang sungguhan.
+-   Stok diperiksa ketika produk dimasukkan/diubah di keranjang dan
+    diperiksa kembali saat checkout. Checkout menggunakan database
+    transaction dan penguncian data produk.
+-   Pengguna hanya dapat melihat detail pesanan dan melakukan pembayaran
+    untuk pesanan miliknya.
+-   Middleware `IsAdmin` tersedia untuk membatasi akses berdasarkan
+    role, tetapi rute administrasi tidak terlihat pada daftar rute utama
+    yang disertakan.
+-   Seeder pengguna contoh menggunakan `User::factory()`. Periksa
+    konfigurasi factory dan database sebelum digunakan.
+-   Jangan memasukkan file `.env`, kredensial, atau database berisi data
+    pribadi ke repositori publik.
+
+## Pemecahan Masalah
+
+-   **Aplikasi tidak dapat terhubung ke database:** periksa
+    `DB_CONNECTION` dan konfigurasi database pada `.env`, lalu pastikan
+    file/database tersedia.
+-   **Tabel belum tersedia:** jalankan `php artisan migrate`.
+-   **Katalog kosong:** jalankan `php artisan db:seed` dan pastikan
+    `ProductSeeder` belum dilewati karena produk sudah ada.
+-   **Gambar produk tidak tampil:** periksa nama file gambar dan lokasi
+    aset pada folder `public/img` atau `public/images`.
+-   **Perubahan konfigurasi tidak terbaca:** jalankan
+    `php artisan config:clear`.
