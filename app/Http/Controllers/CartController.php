@@ -35,7 +35,7 @@ class CartController extends Controller
         $newQty = ($cart->exists ? $cart->quantity : 0) + $qty;
 
         if ($newQty > $product->stock) {
-            return back()->with('error', "Stok {$product->name} hanya tersisa {$product->stock}.");
+            return back()->with('error', "Stok {$product->nama_produk} hanya tersisa {$product->stock}.");
         }
 
         $cart->quantity = $newQty;
@@ -51,7 +51,7 @@ class CartController extends Controller
         $data = $request->validate(['quantity' => ['required', 'integer', 'min:1']]);
 
         if ($data['quantity'] > $cart->product->stock) {
-            return back()->with('error', "Stok {$cart->product->name} hanya tersisa {$cart->product->stock}.");
+            return back()->with('error', "Stok {$cart->nama_produk} hanya tersisa {$cart->product->stock}.");
         }
 
         $cart->update(['quantity' => $data['quantity']]);

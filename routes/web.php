@@ -1,14 +1,23 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->middleware('auth');
+
+Route::get('/katalog', [KatalogController::class, 'index'])
+    ->middleware('auth')
+    ->name('katalog');
+
+Route::get('/payment/{product}', [KatalogController::class, 'payment'])
+    ->middleware('auth')
+    ->name('payment');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -30,6 +39,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::post('/pesanan/{order}/bayar', [OrderController::class, 'pay'])->name('orders.pay');
+    Route::post('/pesanan/{order}/bayar', [OrderController::class, 'pay'])->name('orders.pay');
+    Route::post('/pesanan/{order}/bayar', [OrderController::class, 'pay'])->name('orders.pay');
+    Route::post('/pesanan/{order}/bayar', [OrderController::class, 'pay'])->name('orders.pay');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

@@ -19,8 +19,18 @@ class Cart extends Model
         return $this->belongsTo(Product::class);
     }
 
+    public function getNamaProdukAttribute(): string
+    {
+        return $this->product ? $this->product->nama_produk : 'Parfum #' . $this->product_id;
+    }
+
+    public function getGambarUrlAttribute(): string
+    {
+        return $this->product ? $this->product->gambar_url : asset('img/1.png');
+    }
+
     public function getSubtotalAttribute(): int
     {
-        return (int) $this->product->price * $this->quantity;
+        return (int) ($this->product?->price ?? 0) * $this->quantity;
     }
 }

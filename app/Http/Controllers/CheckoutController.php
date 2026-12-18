@@ -51,7 +51,7 @@ class CheckoutController extends Controller
                     $product = Product::lockForUpdate()->findOrFail($cart->product_id);
 
                     if ($cart->quantity > $product->stock) {
-                        throw new \RuntimeException("Stok {$product->name} tidak mencukupi (sisa {$product->stock}).");
+                        throw new \RuntimeException("Stok {$product->nama_produk} tidak mencukupi (sisa {$product->stock}).");
                     }
 
                     $subtotal = (int) $product->price * $cart->quantity;
@@ -59,7 +59,7 @@ class CheckoutController extends Controller
 
                     $items[] = [
                         'product_id'  => $product->id,
-                        'nama_produk' => $product->name,
+                        'nama_produk' => $product->nama_produk,
                         'harga'       => (int) $product->price,
                         'quantity'    => $cart->quantity,
                         'subtotal'    => $subtotal,

@@ -11,7 +11,16 @@ class Order extends Model
     protected $fillable = [
         'user_id', 'kode', 'total', 'status',
         'nama_penerima', 'no_telepon', 'alamat', 'catatan',
+        'metode_pembayaran', 'paid_at',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'total'   => 'integer',
+            'paid_at' => 'datetime',
+        ];
+    }
 
     public function user(): BelongsTo
     {
