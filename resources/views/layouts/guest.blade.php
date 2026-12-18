@@ -5,26 +5,36 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>Warner &amp; Spencer – Tempat Pencarian Parfum Terbaik</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=playfair-display:700,800|figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+    <body class="font-sans antialiased min-h-screen flex flex-col justify-between items-center px-4 py-8" style="background-color: #4d0400; color: #f5ebd6;">
+        <!-- Header Brand -->
+        <div class="text-center mt-4 mb-6">
+            <a href="/" class="block">
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-widest uppercase" style="font-family: 'Playfair Display', Georgia, serif; color: #f5ebd6;">
+                    WARNER &amp; SPENCER
+                </h1>
+                <p class="mt-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase" style="color: #f5ebd6;">
+                    TEMPAT PENCARIAN PARFUM TERBAIK
+                </p>
+            </a>
         </div>
+
+        <!-- Slot Form -->
+        <div class="w-full sm:max-w-md">
+            {{ $slot }}
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-8 mb-2 text-xs tracking-[0.2em] uppercase" style="color: #f5ebd6;">
+            WWW.WARNERSPENCER.COM
+        </footer>
     </body>
 </html>
