@@ -13,7 +13,7 @@ class CartController extends Controller
     public function index(Request $request): View
     {
         $carts = $request->user()->carts()->with('product')->latest()->get();
-        $total = $carts->sum(fn (Cart $c) => $c->subtotal);
+        $total = $carts->sum(fn(Cart $c) => $c->subtotal);
 
         return view('cart.index', compact('carts', 'total'));
     }
@@ -22,14 +22,14 @@ class CartController extends Controller
     {
         $data = $request->validate([
             'product_id' => ['required', 'exists:products,id'],
-            'quantity'   => ['nullable', 'integer', 'min:1'],
+            'quantity' => ['nullable', 'integer', 'min:1'],
         ]);
 
         $product = Product::findOrFail($data['product_id']);
         $qty = $data['quantity'] ?? 1;
 
         $cart = Cart::firstOrNew([
-            'user_id'    => $request->user()->id,
+            'user_id' => $request->user()->id,
             'product_id' => $product->id,
         ]);
         $newQty = ($cart->exists ? $cart->quantity : 0) + $qty;
@@ -41,7 +41,7 @@ class CartController extends Controller
         $cart->quantity = $newQty;
         $cart->save();
 
-        return redirect()->route('cart.index')->with('success', 'Produk ditambahkan ke keranjang.');
+        return redirect()->route('katalog')->with('success', 'Produk ditambahkan ke keranjang.');
     }
 
     public function update(Request $request, Cart $cart): RedirectResponse
